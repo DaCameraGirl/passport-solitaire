@@ -411,9 +411,9 @@ export default function App() {
   function checkWin(s: GameState) {
     if (isWon(s)) {
       setWon(true)
-      const earnedMiles = addMiles(250)
-      addStamp(destId)
-      setMiles(earnedMiles)
+      addMiles(250)
+      addStamp(destId, Date.now() - gameStart.current)
+      setMiles(getMiles())
       setStamps(getStamps())
     }
   }
@@ -436,7 +436,7 @@ export default function App() {
         {DESTINATIONS.map(d => {
           const isUnlocked = unlocked.some(u => u.id === d.id)
           return <button key={d.id} className={`dest-chip ${destId === d.id ? 'active' : ''} ${!isUnlocked ? 'locked' : ''}`} onClick={() => isUnlocked && setDestId(d.id)} disabled={!isUnlocked} title={isUnlocked ? '' : `${d.milesRequired.toLocaleString()} miles to unlock`}>
-            {isUnlocked ? d.emoji : '🔒'} {d.city} {destId === d.id ? '' : <small>{d.code}</small>}
+            {isUnlocked ? d.emoji : '🔒'} {d.city} {destId === d.id ? '' : <small>{d.country}</small>}
           </button>
         })}
       </div>
