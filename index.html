@@ -12,5 +12,11 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <footer class="pulse-footer" aria-label="Visitor counts">
+      <span class="pulse-counter" data-pulse="visitors" hidden>Estimated travelers <b data-pulse-value></b></span>
+      <span class="pulse-counter" data-pulse="visits" hidden>Visits <b data-pulse-value></b></span>
+      <a class="pulse-privacy" href="https://cheetah-pulse.REPLACE-SUBDOMAIN.workers.dev/privacy" rel="noopener" target="_blank">counter privacy</a>
+    </footer>
+    <script async src="pulse.js" data-app="passport-solitaire" data-endpoint="https://cheetah-pulse.REPLACE-SUBDOMAIN.workers.dev"></script>
   </body>
 </html>

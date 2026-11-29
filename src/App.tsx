@@ -111,6 +111,11 @@ function getAutoFoundation(): boolean {
   return v === null ? true : v === '1'
 }
 
+// Cheetah Pulse product events. Never throws; does nothing if the snippet is missing or blocked.
+function trackPulse(name: string) {
+  try { (window as unknown as { pulse?: { track(n: string): void } }).pulse?.track(name) } catch { /* analytics must never break the game */ }
+}
+
 export default function App() {
   const [miles, setMiles] = useState(getMiles())
   const [stamps, setStamps] = useState(getStamps())
@@ -161,6 +166,7 @@ export default function App() {
   }
 
   function newDeal() {
+    trackPulse('game_start')
     setState(dealNewGame(destId))
     setHistory([])
     setWon(false)
@@ -411,6 +417,7 @@ export default function App() {
   function checkWin(s: GameState) {
     if (isWon(s)) {
       setWon(true)
+      trackPulse('game_win')
       addMiles(250)
       addStamp(destId, Date.now() - gameStart.current)
       setMiles(getMiles())

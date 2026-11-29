@@ -1,1 +1,9 @@
 /* App.css handles all styling */
+
+/* Cheetah Pulse visitor counter: a passport-stamp style footer line. Hidden parts stay hidden until real numbers load. */
+.pulse-footer { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; padding: 14px 12px 22px; font-family: Inter, system-ui, sans-serif; font-size: 12px; color: var(--dest-accent, #1e1b4b); }
+.pulse-counter { border: 1.5px dashed var(--dest-primary, #dc2626); border-radius: 999px; padding: 3px 10px; letter-spacing: .02em; background: color-mix(in srgb, var(--dest-secondary, #fce7e7) 70%, transparent); }
+.pulse-counter[hidden] { display: none; }
+.pulse-counter b { font-weight: 800; color: var(--dest-primary, #dc2626); }
+.pulse-privacy { color: inherit; opacity: .65; }
+.pulse-footer:not(:has(.pulse-counter:not([hidden]))) .pulse-privacy { display: none; }
